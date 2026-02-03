@@ -13,7 +13,9 @@ p.setAdditionalSearchPath(pybullet_data.getDataPath())
 
 # Load a plane and a robot so you see something
 p.loadURDF("plane.urdf")
-p.loadURDF("r2d2.urdf", [0, 0, 1])
+p.loadSDF("box.sdf")
+
+
 
 # Run the simulation for ~30 seconds
 for i in range(30 * 240):  # 240 steps per second
