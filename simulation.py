@@ -11,9 +11,12 @@ p.configureDebugVisualizer(p.COV_ENABLE_GUI, 0)
 # Tell PyBullet where to find URDF files 
 p.setAdditionalSearchPath(pybullet_data.getDataPath())
 
+#adding gravity
+p.setGravity(0,0,-9.8)
+
 # Load a plane and a robot so you see something
 p.loadURDF("plane.urdf")
-p.loadSDF("box.sdf")
+p.loadSDF("boxes.sdf")
 
 
 
