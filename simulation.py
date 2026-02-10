@@ -1,6 +1,8 @@
 import pybullet as p
 import time
 import pybullet_data
+import pyrosim.pyrosim as pyrosim
+import numpy as np
 
 # Start PyBullet with GUI
 physicsClient = p.connect(p.GUI)
@@ -19,13 +21,23 @@ p.loadSDF("world.sdf")
 
 # Load the robot and store its ID
 robotId = p.loadURDF("body.urdf")
-p.createConstraint(parentBodyUniqueId=robotId, parentLinkIndex=-1, childBodyUniqueId=-1, childLinkIndex=-1, jointType=p.JOINT_FIXED, jointAxis=[0,0,0], parentFramePosition=[0,0,0], childFramePosition=[0,0,0])
 
 
+pyrosim.Prepare_To_Simulate(robotId)
+
+backLegSensorValues = np.zeros(7200)
+frontLegSensorValues = np.zeros(7200)
 # Run the simulation for ~30 seconds
-for i in range(30 * 240):  # 240 steps per second
+for i in range(8 * 240):  # 240 steps per second
     p.stepSimulation()
+    backLegSensorValues[i] = pyrosim.Get_Touch_Sensor_Value_For_Link("BackLeg")
+    frontLegSensorValues[i] = pyrosim.Get_Touch_Sensor_Value_For_Link("FrontLeg")
+    
+    print(backLegSensorValues[i], frontLegSensorValues[i])
+    
     time.sleep(1./240.)
 
+np.save('data/backLegSenso  rValues.npy', backLegSensorValues)
+np.save('data/frontLegSensorValues.npy', frontLegSensorValues)
 # Disconnect after the loop
 p.disconnect()
